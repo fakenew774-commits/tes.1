@@ -1,0 +1,11 @@
+{
+    "name": "Smart Energy Meter Aula Pascasarjana",
+    "short_name": "Energi Aula",
+    "start_url": "/operator",
+    "display": "standalone",
+    "background_color": "#f1f5f9",
+    "theme_color": "#065f46",
+    "icons": [
+        { "src": "/images/LOGO_UNINUS.png", "sizes": "512x512", "type": "image/png" }
+    ]
+}

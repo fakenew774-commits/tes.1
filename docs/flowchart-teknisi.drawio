@@ -1,0 +1,119 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-12-07T02:40:00.000Z" agent="Copilot" version="24.7.17" type="device">
+  <diagram id="flow-technician" name="Teknisi">
+    <mxGraphModel dx="2920" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2920" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="te-e-start-login" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748B;fontSize=12;" edge="1" parent="1" source="te-start" target="te-login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="te-e-login-auth" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748B;fontSize=12;" edge="1" parent="1" source="te-login" target="te-auth">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="te-e-auth-dashboard" value="Ya" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748B;fontSize=12;" edge="1" parent="1" source="te-auth" target="te-dashboard">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="te-e-auth-error" value="Tidak" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748B;fontSize=12;" edge="1" parent="1" source="te-auth" target="te-login-error">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="te-e-error-login" value="Coba lagi" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748B;fontSize=12;" edge="1" parent="1" source="te-login-error" target="te-login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="te-e-dashboard-diagnostics" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748B;fontSize=12;" edge="1" parent="1" source="te-dashboard" target="te-diagnostics">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="te-e-diagnostics-reset" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748B;fontSize=12;" edge="1" parent="1" source="te-diagnostics" target="te-reset-needed">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="te-e-no-reset" value="Tidak" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748B;fontSize=12;" edge="1" parent="1" source="te-reset-needed" target="te-routine">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="te-e-routine-logout" value="Keluar" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748B;fontSize=12;" edge="1" parent="1" source="te-routine" target="te-logout">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="te-e-yes-reset" value="Ya" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748B;fontSize=12;" edge="1" parent="1" source="te-reset-needed" target="te-eligible">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="te-e-eligible-no" value="Tidak" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748B;fontSize=12;" edge="1" parent="1" source="te-eligible" target="te-blocked">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="te-e-eligible-yes" value="Ya" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748B;fontSize=12;" edge="1" parent="1" source="te-eligible" target="te-inspection">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="te-e-inspection-no" value="Belum aman" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748B;fontSize=12;" edge="1" parent="1" source="te-inspection" target="te-stop">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="te-e-inspection-yes" value="Sudah diperiksa" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748B;fontSize=12;" edge="1" parent="1" source="te-inspection" target="te-confirm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="te-e-confirm-server" value="Kirim" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748B;fontSize=12;" edge="1" parent="1" source="te-confirm" target="te-server-check">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="te-e-server-yes" value="Lulus" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748B;fontSize=12;" edge="1" parent="1" source="te-server-check" target="te-success">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="te-e-server-no" value="Gagal" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748B;fontSize=12;" edge="1" parent="1" source="te-server-check" target="te-rejected">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="te-title" value="Flowchart Role Teknisi - alur kiri ke kanan" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#134E4A;" vertex="1" parent="1">
+          <mxGeometry x="30" y="15" width="800" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="te-start" value="Mulai" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#DCFCE7;strokeColor=#16A34A;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="30" y="135" width="95" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="te-login" value="Masukkan email dan&lt;br&gt;password" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="160" y="130" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="te-auth" value="Login valid dan&lt;br&gt;role Teknisi?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="390" y="115" width="180" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="te-login-error" value="Tampilkan login gagal&lt;br&gt;atau akses ditolak" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="390" y="275" width="195" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="te-dashboard" value="Buka dashboard&lt;br&gt;Teknisi" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="640" y="130" width="195" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="te-diagnostics" value="Periksa koneksi, proteksi,&lt;br&gt;telemetri, tegangan, dan&lt;br&gt;riwayat kejadian" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0284C7;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="900" y="115" width="260" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="te-reset-needed" value="Reset proteksi&lt;br&gt;diperlukan?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="115" width="190" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="te-routine" value="Lanjut pemantauan dan&lt;br&gt;tindak lanjuti diagnostik" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="300" width="240" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="te-logout" value="Sesi berakhir" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#E2E8F0;strokeColor=#64748B;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1530" y="450" width="135" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="te-eligible" value="Proteksi terkunci,&lt;br&gt;telemetri segar, dan&lt;br&gt;tegangan dalam batas?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1500" y="105" width="230" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="te-blocked" value="Tampilkan alasan reset&lt;br&gt;belum tersedia" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1500" y="300" width="230" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="te-inspection" value="Pemeriksaan fisik selesai&lt;br&gt;dan instalasi aman?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1800" y="105" width="220" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="te-stop" value="Jangan reset;&lt;br&gt;atasi gangguan dahulu" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1800" y="300" width="220" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="te-confirm" value="Centang konfirmasi&lt;br&gt;dan kirim permintaan reset" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="2080" y="120" width="230" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="te-server-check" value="Server validasi ulang&lt;br&gt;semua prasyarat" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="2370" y="105" width="220" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="te-success" value="Proteksi dibuka;&lt;br&gt;catat reset dan alert" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="2660" y="55" width="220" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="te-rejected" value="Reset ditolak;&lt;br&gt;tampilkan alasan" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="2660" y="210" width="220" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="te-note" value="Teknisi tidak memiliki aksi kendali beban ON/OFF. Telemetri normal tidak menggantikan pemeriksaan fisik instalasi." style="shape=note;whiteSpace=wrap;html=1;size=18;fillColor=#FEF3C7;strokeColor=#D97706;fontSize=13;align=left;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="30" y="620" width="950" height="75" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

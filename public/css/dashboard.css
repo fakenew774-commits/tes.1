@@ -1,0 +1,101 @@
+        /* Animasi titik indikator online */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.85); opacity: 0.8; }
+            100% { transform: scale(2.1); opacity: 0; }
+        }
+        .pulse-dot::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            border-radius: 50%;
+            background-color: inherit;
+            animation: pulse-ring 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        /* Scrollbar halus untuk riwayat log */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0f172a; border-radius: 8px; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 8px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+        /* Animasi modal peringatan di tengah layar */
+        @keyframes modalPop {
+            0% { opacity: 0; transform: scale(0.92) translateY(8px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-pop {
+            animation: modalPop 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Cegah scroll horizontal di HP sempit maupun layar lebar */
+        html, body {
+            max-width: 100%;
+            overflow-x: clip;
+        }
+
+        /* Mode gelap untuk area konten (modal tetap putih) */
+        main .text-slate-800, main .text-slate-700, main .text-slate-600,
+        footer .text-slate-500 { color: #cbd5e1; }
+        main .text-slate-500, main .text-slate-400 { color: #94a3b8; }
+        main .text-uninus-navy, footer .text-uninus-navy { color: #f1f5f9; }
+        main .divide-slate-100 > :not([hidden]) ~ :not([hidden]) { border-color: #1e293b; }
+        main .border-slate-200\/80 { border-color: #1e293b; }
+
+        /* Panel kaca dengan warna mengikuti mode (hijau / kuning / oranye / merah) */
+        .glass-panel {
+            --tone-rgb: 52, 211, 153;
+            color: #e2e8f0;
+            position: relative;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(var(--tone-rgb), 0.16), rgba(15, 23, 42, 0.72) 55%, rgba(15, 23, 42, 0.85));
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(var(--tone-rgb), 0.7);
+            border-radius: 1.5rem;
+            box-shadow: 0 0 22px rgba(var(--tone-rgb), 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            transition: border-color 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
+        }
+        .glass-panel[data-tone="normal"]     { --tone-rgb: 52, 211, 153; }
+        .glass-panel[data-tone="warning"]    { --tone-rgb: 250, 204, 21; }
+        .glass-panel[data-tone="overvoltage"]{ --tone-rgb: 249, 115, 22; }
+        .glass-panel[data-tone="anomaly"]    { --tone-rgb: 239, 68, 68; }
+
+        /* Navbar ringkas di HP: judul + hamburger. Menu slide dari kanan, tombol mode tersusun ke bawah */
+        #btn-menu { display: none; position: absolute; top: 0.75rem; right: 0.75rem; }
+        #menu-backdrop { display: none; }
+        @media (max-width: 639px) {
+            header.is-compact > div { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+            header.is-compact .header-meta { display: none; }
+            header.is-compact .header-title { padding-right: 2.75rem; }
+            header.is-compact #btn-menu { display: inline-flex; }
+
+            /* Drawer dari kanan */
+            header.is-compact .header-controls {
+                position: fixed; top: 0; right: 0; bottom: 0;
+                width: min(82vw, 320px); height: 100vh; height: 100dvh;
+                display: flex !important; flex-direction: column; align-items: stretch; justify-content: flex-start;
+                gap: 0.75rem; margin: 0; padding: 4.5rem 1rem 1.25rem;
+                background: linear-gradient(180deg, #022c22 0%, #020617 100%);
+                border-left: 1px solid rgba(52, 211, 153, 0.35);
+                box-shadow: -12px 0 30px rgba(0, 0, 0, 0.5);
+                transform: translateX(105%); visibility: hidden;
+                transition: transform 0.3s ease, visibility 0.3s;
+                z-index: 65;
+            }
+            header.is-compact.menu-open .header-controls { transform: translateX(0); visibility: visible; }
+
+            /* Tombol mode tersusun ke bawah: 1, 1, 1, 1 */
+            header.is-compact .mode-switch { grid-template-columns: 1fr !important; gap: 0.5rem; width: 100%; }
+            header.is-compact .mode-switch button { padding-top: 0.65rem; padding-bottom: 0.65rem; }
+
+            /* Header & hamburger di atas drawer, latar redup di belakang */
+            header.is-compact.menu-open { z-index: 60; }
+            header.is-compact.menu-open #btn-menu { z-index: 70; }
+            header.is-compact.menu-open + #menu-backdrop {
+                display: block; position: fixed; inset: 0;
+                background: rgba(2, 6, 23, 0.55); z-index: 50;
+            }
+        }
+        /* Kartu alert tetap bisa diklik walau latar tidak diredupkan */
+        #center-modal-card { pointer-events: auto; }

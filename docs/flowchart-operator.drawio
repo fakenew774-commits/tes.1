@@ -1,0 +1,140 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-12-07T02:40:00.000Z" agent="Copilot" version="24.7.17" type="device">
+  <diagram id="flow-operator" name="Operator">
+    <mxGraphModel dx="2520" dy="850" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2520" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="op-e-start-login" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748B;fontSize=12;" edge="1" parent="1" source="op-start" target="op-login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="op-e-login-auth" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748B;fontSize=12;" edge="1" parent="1" source="op-login" target="op-auth">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="op-e-auth-dashboard" value="Ya" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748B;fontSize=12;" edge="1" parent="1" source="op-auth" target="op-dashboard">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="op-e-auth-error" value="Tidak" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748B;fontSize=12;" edge="1" parent="1" source="op-auth" target="op-login-error">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="op-e-error-login" value="Coba lagi" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748B;fontSize=12;" edge="1" parent="1" source="op-login-error" target="op-login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="op-e-dashboard-fresh" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748B;fontSize=12;" edge="1" parent="1" source="op-dashboard" target="op-fresh">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="op-e-fresh-yes" value="Ya" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748B;fontSize=12;" edge="1" parent="1" source="op-fresh" target="op-choose">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="op-e-fresh-no" value="Tidak" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748B;fontSize=12;" edge="1" parent="1" source="op-fresh" target="op-stale">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="op-e-stale-wait" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748B;fontSize=12;" edge="1" parent="1" source="op-stale" target="op-wait">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="op-e-stale-cancel" value="Jika API tersambung, jadwal masih bisa dicoba dibatalkan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748B;fontSize=12;" edge="1" parent="1" source="op-stale" target="op-cancel-check">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="op-e-choose-control" value="Kendali beban" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748B;fontSize=12;" edge="1" parent="1" source="op-choose" target="op-gate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="op-e-gate-yes" value="Ya" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748B;fontSize=12;" edge="1" parent="1" source="op-gate" target="op-send">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="op-e-gate-no" value="Tidak" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748B;fontSize=12;" edge="1" parent="1" source="op-gate" target="op-blocked">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="op-e-send-ack" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748B;fontSize=12;" edge="1" parent="1" source="op-send" target="op-ack">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="op-e-ack-yes" value="Ya" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748B;fontSize=12;" edge="1" parent="1" source="op-ack" target="op-ack-ok">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="op-e-ack-no" value="Tidak / timeout" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748B;fontSize=12;" edge="1" parent="1" source="op-ack" target="op-ack-unknown">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="op-e-choose-cancel" value="Batalkan jadwal" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748B;fontSize=12;" edge="1" parent="1" source="op-choose" target="op-cancel-check">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="op-e-cancel-yes" value="Ya" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748B;fontSize=12;" edge="1" parent="1" source="op-cancel-check" target="op-cancelled">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="op-e-cancel-no" value="Tidak" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748B;fontSize=12;" edge="1" parent="1" source="op-cancel-check" target="op-cancel-failed">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="op-e-choose-monitor" value="Pantau" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748B;fontSize=12;" edge="1" parent="1" source="op-choose" target="op-monitor">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="op-e-monitor-end" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748B;fontSize=12;" edge="1" parent="1" source="op-monitor" target="op-end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="op-e-choose-end" value="Keluar" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748B;fontSize=12;" edge="1" parent="1" source="op-choose" target="op-end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="op-title" value="Flowchart Role Operator - alur kiri ke kanan" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#134E4A;" vertex="1" parent="1">
+          <mxGeometry x="30" y="15" width="700" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="op-start" value="Mulai" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#DCFCE7;strokeColor=#16A34A;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="30" y="135" width="95" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="op-login" value="Masukkan email dan&lt;br&gt;password" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="165" y="130" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="op-auth" value="Login valid dan&lt;br&gt;role Operator?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="395" y="115" width="180" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="op-login-error" value="Tampilkan pesan&lt;br&gt;login gagal / akses ditolak" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="395" y="275" width="195" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="op-dashboard" value="Buka dashboard dan&lt;br&gt;ambil status terbaru" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="650" y="130" width="205" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="op-fresh" value="Aplikasi terhubung&lt;br&gt;dan telemetri segar?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="910" y="115" width="190" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="op-stale" value="Tampilkan data basi / belum tersedia;&lt;br&gt;nonaktifkan kendali beban" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="910" y="280" width="235" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="op-wait" value="Tunggu telemetri terbaru;&lt;br&gt;kendali tetap nonaktif" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="280" width="225" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="op-choose" value="Pilih: kendali perangkat,&lt;br&gt;batalkan jadwal, pantau, atau keluar" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="105" width="240" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="op-gate" value="Aksi kendali diizinkan?&lt;br&gt;(data segar; tiada perintah pending;&lt;br&gt;ON tidak terkunci; bukan OFF P1)" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1480" y="105" width="260" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="op-blocked" value="Tampilkan alasan kendali&lt;br&gt;ditolak / dinonaktifkan" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1480" y="295" width="230" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="op-send" value="Kirim perintah ke&lt;br&gt;perangkat" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1790" y="125" width="190" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="op-ack" value="ACK valid&lt;br&gt;diterima?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="2030" y="110" width="180" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="op-ack-ok" value="Tampilkan status&lt;br&gt;terkonfirmasi" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="2270" y="55" width="190" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="op-ack-unknown" value="Gagal / timeout;&lt;br&gt;kondisi fisik belum diketahui" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="2270" y="235" width="220" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="op-cancel-check" value="API tersambung dan&lt;br&gt;status masih countdown?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1480" y="465" width="230" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="op-cancelled" value="Batalkan jadwal;&lt;br&gt;tampilkan hasil" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1770" y="450" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="op-cancel-failed" value="Tampilkan: jadwal tidak aktif&lt;br&gt;atau API terputus" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1770" y="580" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="op-monitor" value="Lanjut pantau dashboard;&lt;br&gt;data diperbarui berkala" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1480" y="710" width="240" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="op-end" value="Sesi berakhir" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#E2E8F0;strokeColor=#64748B;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1790" y="710" width="130" height="75" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
